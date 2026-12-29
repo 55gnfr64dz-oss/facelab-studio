@@ -1,1 +1,161 @@
-HTML
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <title>FaceLab Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      min-height: 100vh;
+      background: #090711;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .app { max-width: 520px; margin: auto; }
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #b68aff;
+      margin-bottom: 8px;
+    }
+    .subtitle { color: #aaa4b9; font-size: 14px; }
+    .panel {
+      margin-top: 25px;
+      padding: 22px;
+      border: 1px solid #342747;
+      border-radius: 20px;
+      background: #15111f;
+    }
+    h2 { font-size: 19px; margin-top: 0; }
+    .field { margin: 20px 0; }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #d7cde8;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      color: white;
+      background: #211a2d;
+      border: 1px solid #49345f;
+      border-radius: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(100deg,#7544d8,#bd68e9);
+      font-size: 16px;
+      font-weight: bold;
+    }
+    video, img {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    #status {
+      margin-top: 18px;
+      color: #c9a9ff;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .note {
+      margin-top: 20px;
+      color: #8f879c;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="logo">FaceLab Studio</div>
+    <div class="subtitle">Mobile video editing studio</div>
+
+    <section class="panel">
+      <h2>Создание видео</h2>
+      <p class="subtitle">Загрузи видео и фотографию для подготовки проекта.</p>
+
+      <div class="field">
+        <label for="videoFile">1. Выбери видео (5–15 секунд)</label>
+        <input id="videoFile" type="file" accept="video/*">
+        <video id="videoPreview" controls playsinline></video>
+      </div>
+
+      <div class="field">
+        <label for="photoFile">2. Выбери фотографию</label>
+        <input id="photoFile" type="file" accept="image/*">
+        <img id="photoPreview" alt="Предпросмотр фотографии">
+      </div>
+
+      <button id="checkButton">Проверить файлы</button>
+      <div id="status">Ожидаю загрузку файлов.</div>
+
+      <div class="note">
+        Обрабатывай только изображения и видео людей, давших согласие.
+        Сейчас это демонстрационный интерфейс: нейросетевой движок
+        FaceSwap ещё не подключён.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const videoInput = document.getElementById('videoFile');
+    const photoInput = document.getElementById('photoFile');
+    const videoPreview = document.getElementById('videoPreview');
+    const photoPreview = document.getElementById('photoPreview');
+    const status = document.getElementById('status');
+
+    videoInput.addEventListener('change', () => {
+      const file = videoInput.files[0];
+      if (!file) return;
+      videoPreview.src = URL.createObjectURL(file);
+      videoPreview.style.display = 'block';
+      status.textContent = 'Видео загружено. Проверяем длительность...';
+    });
+
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      photoPreview.src = URL.createObjectURL(file);
+      photoPreview.style.display = 'block';
+      status.textContent = 'Фотография загружена.';
+    });
+
+    document.getElementById('checkButton').addEventListener('click', () => {
+      const video = videoInput.files[0];
+      const photo = photoInput.files[0];
+
+      if (!video || !photo) {
+        status.textContent = 'Сначала выбери видео и фотографию.';
+        return;
+      }
+
+      if (!videoPreview.duration || !Number.isFinite(videoPreview.duration)) {
+        status.textContent = 'Не удалось определить длительность видео.';
+        return;
+      }
+
+      if (videoPreview.duration < 5 || videoPreview.duration > 15) {
+        status.textContent = 'Видео должно длиться от 5 до 15 секунд.';
+        return;
+      }
+
+      status.textContent =
+        'Файлы успешно проверены! Интерфейс готов. ' +
+        'Для настоящей обработки необходимо подключить отдельный движок.';
+    });
+  </script>
+</body>
+</html>
