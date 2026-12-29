@@ -2,160 +2,189 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090711">
-  <title>FaceLab Studio</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 28px 18px;
-      min-height: 100vh;
-      background: #090711;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    .app { max-width: 520px; margin: auto; }
-    .logo {
-      font-size: 27px;
-      font-weight: 800;
-      color: #b68aff;
-      margin-bottom: 8px;
-    }
-    .subtitle { color: #aaa4b9; font-size: 14px; }
-    .panel {
-      margin-top: 25px;
-      padding: 22px;
-      border: 1px solid #342747;
-      border-radius: 20px;
-      background: #15111f;
-    }
-    h2 { font-size: 19px; margin-top: 0; }
-    .field { margin: 20px 0; }
-    label {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 14px;
-      color: #d7cde8;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      color: white;
-      background: #211a2d;
-      border: 1px solid #49345f;
-      border-radius: 12px;
-    }
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 13px;
-      color: white;
-      background: linear-gradient(100deg,#7544d8,#bd68e9);
-      font-size: 16px;
-      font-weight: bold;
-    }
-    video, img {
-      width: 100%;
-      margin-top: 12px;
-      border-radius: 12px;
-      display: none;
-    }
-    #status {
-      margin-top: 18px;
-      color: #c9a9ff;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .note {
-      margin-top: 20px;
-      color: #8f879c;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090812">
+<title>FaceLab Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090812;color:#fff;
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ padding:22px 16px 40px;
+}
+.app{max-width:500px;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:28px
+}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px}
+.logo span{color:#b77cff}
+.tag{
+ font-size:11px;color:#c9a8ff;
+ background:#251638;padding:8px 11px;
+ border-radius:20px
+}
+.hero{
+ padding:25px 20px;border-radius:23px;
+ background:linear-gradient(140deg,#38205c,#171126 70%);
+ border:1px solid #543879;
+ margin-bottom:22px;
+}
+.hero small{color:#d3b5ff}
+.hero h1{font-size:29px;line-height:1.15;margin:12px 0}
+.hero p{font-size:14px;color:#c5b8d5;line-height:1.5}
+.section-title{font-size:19px;margin:25px 0 14px}
+.card{
+ background:#15121f;border:1px solid #30283e;
+ border-radius:19px;padding:18px;margin-bottom:15px
+}
+.card-head{display:flex;align-items:center;gap:12px}
+.number{
+ width:35px;height:35px;display:grid;place-items:center;
+ background:#392354;border-radius:11px;color:#d9b8ff;
+ font-weight:bold
+}
+.card h3{font-size:15px;margin:0}
+.card p{font-size:12px;color:#91889f;margin:5px 0 0}
+input[type=file]{
+ width:100%;margin-top:17px;
+ padding:13px;background:#211b2c;
+ border:1px dashed #75569a;border-radius:12px;
+ color:#cfc4dc;font-size:12px
+}
+video,img{
+ display:none;width:100%;max-height:230px;
+ object-fit:contain;margin-top:15px;border-radius:13px;
+ background:#08070c
+}
+button{
+ width:100%;border:0;border-radius:14px;
+ padding:16px;font-size:15px;font-weight:750;
+ color:white;background:linear-gradient(100deg,#7844d8,#bb65ed);
+ margin-top:17px;cursor:pointer
+}
+button:active{transform:scale(.98)}
+#status{
+ margin-top:16px;padding:14px;
+ background:#211a2d;border-radius:12px;
+ color:#d5b9ff;font-size:13px;line-height:1.5;
+}
+.steps{display:flex;gap:8px;margin:20px 0}
+.step{
+ flex:1;height:5px;border-radius:10px;
+ background:#30263e
+}
+.step.active{background:#a96be9}
+.notice{
+ color:#8f879b;font-size:11px;
+ line-height:1.6;margin-top:20px
+}
+footer{
+ text-align:center;color:#716b7d;
+ font-size:11px;margin-top:30px
+}
+</style>
 </head>
 <body>
-  <main class="app">
-    <div class="logo">FaceLab Studio</div>
-    <div class="subtitle">Mobile video editing studio</div>
+<main class="app">
+<header>
+ <div class="logo">Face<span>Lab</span> Studio</div>
+ <div class="tag">BETA VERSION</div>
+</header>
 
-    <section class="panel">
-      <h2>Создание видео</h2>
-      <p class="subtitle">Загрузи видео и фотографию для подготовки проекта.</p>
+<section class="hero">
+ <small>YOUR CREATIVE STUDIO</small>
+ <h1>Создавай видео<br>по-своему.</h1>
+ <p>Подготовь видео и фотографию в одном удобном пространстве.</p>
+</section>
 
-      <div class="field">
-        <label for="videoFile">1. Выбери видео (5–15 секунд)</label>
-        <input id="videoFile" type="file" accept="video/*">
-        <video id="videoPreview" controls playsinline></video>
-      </div>
+<div class="steps">
+ <div class="step active"></div>
+ <div class="step"></div>
+ <div class="step"></div>
+</div>
 
-      <div class="field">
-        <label for="photoFile">2. Выбери фотографию</label>
-        <input id="photoFile" type="file" accept="image/*">
-        <img id="photoPreview" alt="Предпросмотр фотографии">
-      </div>
+<h2 class="section-title">Новый проект</h2>
 
-      <button id="checkButton">Проверить файлы</button>
-      <div id="status">Ожидаю загрузку файлов.</div>
+<section class="card">
+ <div class="card-head">
+  <div class="number">01</div>
+  <div>
+   <h3>Исходное видео</h3>
+   <p>Продолжительность от 5 до 15 секунд</p>
+  </div>
+ </div>
+ <input id="videoFile" type="file" accept="video/*">
+ <video id="videoPreview" controls playsinline></video>
+</section>
 
-      <div class="note">
-        Обрабатывай только изображения и видео людей, давших согласие.
-        Сейчас это демонстрационный интерфейс: нейросетевой движок
-        FaceSwap ещё не подключён.
-      </div>
-    </section>
-  </main>
+<section class="card">
+ <div class="card-head">
+  <div class="number">02</div>
+  <div>
+   <h3>Фотография</h3>
+   <p>Выбери изображение для проекта</p>
+  </div>
+ </div>
+ <input id="photoFile" type="file" accept="image/*">
+ <img id="photoPreview" alt="Предпросмотр фотографии">
+</section>
 
-  <script>
-    const videoInput = document.getElementById('videoFile');
-    const photoInput = document.getElementById('photoFile');
-    const videoPreview = document.getElementById('videoPreview');
-    const photoPreview = document.getElementById('photoPreview');
-    const status = document.getElementById('status');
+<button id="checkButton">Проверить проект →</button>
+<div id="status">Твой проект ожидает загрузки файлов.</div>
 
-    videoInput.addEventListener('change', () => {
-      const file = videoInput.files[0];
-      if (!file) return;
-      videoPreview.src = URL.createObjectURL(file);
-      videoPreview.style.display = 'block';
-      status.textContent = 'Видео загружено. Проверяем длительность...';
-    });
+<p class="notice">
+Важно: используй только материалы людей, которые дали согласие на обработку. Это демонстрационная версия. Нейросетевой движок обработки видео пока не подключён.
+</p>
 
-    photoInput.addEventListener('change', () => {
-      const file = photoInput.files[0];
-      if (!file) return;
-      photoPreview.src = URL.createObjectURL(file);
-      photoPreview.style.display = 'block';
-      status.textContent = 'Фотография загружена.';
-    });
+<footer>FACELAB STUDIO · 2026</footer>
+</main>
 
-    document.getElementById('checkButton').addEventListener('click', () => {
-      const video = videoInput.files[0];
-      const photo = photoInput.files[0];
+<script>
+const videoInput=document.getElementById('videoFile');
+const photoInput=document.getElementById('photoFile');
+const videoPreview=document.getElementById('videoPreview');
+const photoPreview=document.getElementById('photoPreview');
+const status=document.getElementById('status');
 
-      if (!video || !photo) {
-        status.textContent = 'Сначала выбери видео и фотографию.';
-        return;
-      }
+videoInput.addEventListener('change',()=>{
+ const file=videoInput.files[0];
+ if(!file)return;
+ videoPreview.src=URL.createObjectURL(file);
+ videoPreview.style.display='block';
+ status.textContent='Видео загружено. Проверяем длительность...';
+});
 
-      if (!videoPreview.duration || !Number.isFinite(videoPreview.duration)) {
-        status.textContent = 'Не удалось определить длительность видео.';
-        return;
-      }
+photoInput.addEventListener('change',()=>{
+ const file=photoInput.files[0];
+ if(!file)return;
+ photoPreview.src=URL.createObjectURL(file);
+ photoPreview.style.display='block';
+ status.textContent='Фотография загружена.';
+});
 
-      if (videoPreview.duration < 5 || videoPreview.duration > 15) {
-        status.textContent = 'Видео должно длиться от 5 до 15 секунд.';
-        return;
-      }
+document.getElementById('checkButton').addEventListener('click',()=>{
+ const video=videoInput.files[0];
+ const photo=photoInput.files[0];
 
-      status.textContent =
-        'Файлы успешно проверены! Интерфейс готов. ' +
-        'Для настоящей обработки необходимо подключить отдельный движок.';
-    });
-  </script>
+ if(!video||!photo){
+  status.textContent='Пожалуйста, загрузи и видео, и фотографию.';
+  return;
+ }
+
+ if(!Number.isFinite(videoPreview.duration)){
+  status.textContent='Не удалось определить длительность видео.';
+  return;
+ }
+
+ if(videoPreview.duration<5||videoPreview.duration>15){
+  status.textContent='Видео должно длиться от 5 до 15 секунд.';
+  return;
+ }
+
+ status.textContent='Проект успешно проверен! Файлы готовы. Движок обработки пока не подключён.';
+});
+</script>
 </body>
 </html>
